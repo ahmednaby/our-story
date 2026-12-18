@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قصتنا | أحمد (مودي) &amp; شيماء (شوش) • 2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri, Tajawal, Aref Ruqaa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#4a0e17',
+              deep: '#2b060c',
+              soft: '#6a1925',
+            },
+            cream: {
+              DEFAULT: '#f4ebe1',
+              vintage: '#e8d9c8',
+              parchment: '#faf5ef',
+            },
+            obsidian: '#140c0d',
+            gold: {
+              DEFAULT: '#c5a059',
+              light: '#dfc184',
+              dark: '#967638',
+            },
+          },
+          fontFamily: {
+            amiri: ['Amiri', 'serif'],
+            ruqaa: ['Aref Ruqaa', 'serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --burgundy: #4a0e17;
+      --burgundy-deep: #2b060c;
+      --cream: #f4ebe1;
+      --cream-vintage: #e8d9c8;
+      --obsidian: #140c0d;
+      --gold: #c5a059;
+      --gold-light: #dfc184;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--obsidian);
+      color: var(--cream);
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Subtle Vintage Paper / Grain Texture Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.04;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.6px, transparent 0.6px);
+      background-size: 3px 3px;
+    }
+
+    /* Floating Gold Dust Particles Canvas */
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Deep Burgundy Luxurious Background Gradient */
+    .luxury-bg {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(106, 25, 37, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(74, 14, 23, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(43, 6, 12, 0.9) 0%, transparent 60%),
+        linear-gradient(180deg, #140c0d 0%, #2b060c 48%, #140c0d 100%);
+    }
+
+    /* Wax Seal Styling */
+    .wax-seal-btn {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #861d2d 0%, #4a0e17 48%, #2b060c 85%, #1a0307 100%);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.75),
+        inset 0 4px 10px rgba(255, 200, 200, 0.22),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.65),
+        0 0 0 4px rgba(197, 160, 89, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(197, 160, 89, 0.78);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(223, 193, 132, 0.3);
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.85),
+        inset 0 4px 12px rgba(255, 200, 200, 0.28),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.65),
+        0 0 32px rgba(197, 160, 89, 0.4);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.96);
+    }
+
+    .seal-pulse {
+      animation: sealPulse 2.8s infinite ease-in-out;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 0 0 rgba(197, 160, 89, 0.38);
+      }
+      50% {
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 0 18px rgba(197, 160, 89, 0);
+      }
+    }
+
+    /* Arched Invitation Frame */
+    .arch-frame {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+    }
+
+    /* Parchment Love Letter Card */
+    .parchment-card {
+      background:
+        radial-gradient(circle at top right, rgba(197, 160, 89, 0.14), transparent 50%),
+        linear-gradient(160deg, #faf5ef 0%, #f4ebe1 62%, #e8d9c8 100%);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(74, 14, 23, 0.18);
+    }
+
+    /* Interactive Love Envelope */
+    .love-envelope {
+      background: linear-gradient(145deg, rgba(74, 14, 23, 0.92) 0%, rgba(43, 6, 12, 0.98) 100%);
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .love-envelope:hover {
+      transform: translateY(-6px);
+      border-color: rgba(223, 193, 132, 0.85);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(197, 160, 89, 0.18);
+    }
+
+    /* Gold Hairline */
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.88) 50%, transparent 100%);
+    }
+
+    /* Polaroid Frame */
+    .polaroid {
+      background: #faf5ef;
+      padding: 12px 12px 20px 12px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Audio Progress Slider */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(244, 235, 225, 0.18);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #dfc184;
+      border: 2px solid #2b060c;
+      box-shadow: 0 0 8px rgba(197, 160, 89, 0.7);
+      cursor: pointer;
+    }
+
+    /* Fade Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Music Equalizer Bars */
+    .eq-bar {
+      width: 3px;
+      background-color: #c5a059;
+      border-radius: 9999px;
+      animation: eqBounce 1.1s infinite ease-in-out;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-paused .eq-bar {
+      animation: none;
+      height: 5px !important;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140c0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6a1925;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c5a059;
+    }
+  </style>
+</head>
+<body class="luxury-bg min-h-screen text-cream antialiased selection:bg-gold/30 selection:text-cream">
+
+  <!-- Grain Texture & Floating Gold Dust -->
+  <div class="grain-overlay"></div>
+  <canvas id="dustCanvas"></canvas>
+
+  <!-- Toast Notification (No alert/confirm) -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-full bg-burgundy-deep/95 border border-gold/60 text-cream text-sm shadow-2xl backdrop-blur-md flex items-center gap-2 transition-all duration-300">
+    <span class="w-2 h-2 rounded-full bg-gold"></span>
+    <span id="toastText">تم التحديث بنجاح</span>
+  </div>
+
+  <!-- 1. WAX SEAL OPENING SCREEN -->
+  <div id="waxOverlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 transition-all duration-1000 ease-in-out"
+       style="background: radial-gradient(circle at center, #3d0a13 0%, #200409 58%, #0e0708 100%);">
+
+    <!-- Botanical Corners -->
+    <svg class="absolute top-6 right-6 w-20 h-20 text-gold/35 pointer-events-none" viewBox="0 0 100 100" fill="none">
+      <path d="M90 10 C60 12, 35 30, 12 88" stroke="currentColor" stroke-width="1"/>
+      <path d="M72 18 C65 30, 50 32, 42 26 C52 20, 62 18, 72 18 Z" fill="currentColor" opacity="0.5"/>
+      <path d="M48 38 C42 52, 28 54, 20 48 C30 40, 40 38, 48 38 Z" fill="currentColor" opacity="0.45"/>
+      <circle cx="88" cy="12" r="2" fill="currentColor"/>
+    </svg>
+    <svg class="absolute bottom-6 left-6 w-20 h-20 text-gold/35 rotate-180 pointer-events-none" viewBox="0 0 100 100" fill="none">
+      <path d="M90 10 C60 12, 35 30, 12 88" stroke="currentColor" stroke-width="1"/>
+      <path d="M72 18 C65 30, 50 32, 42 26 C52 20, 62 18, 72 18 Z" fill="currentColor" opacity="0.5"/>
+      <path d="M48 38 C42 52, 28 54, 20 48 C30 40, 40 38, 48 38 Z" fill="currentColor" opacity="0.45"/>
+      <circle cx="88" cy="12" r="2" fill="currentColor"/>
+    </svg>
+
+    <div class="text-center max-w-md mx-auto flex flex-col items-center">
+      <p class="font-ruqaa text-gold-light text-2xl sm:text-3xl tracking-wide mb-3">
+        رسالة خاصة من القلب
+      </p>
+
+      <div class="w-24 gold-line mb-8"></div>
+
+      <!-- Wax Seal Button -->
+      <button id="openSealBtn" aria-label="افتح الرسالة" class="wax-seal-btn seal-pulse flex flex-col items-center justify-center focus:outline-none">
+        <span class="font-ruqaa text-gold-light text-4xl sm:text-5xl leading-none drop-shadow">
+          أ &amp; ش
+        </span>
+        <span class="font-tajawal text-gold/90 text-[11px] tracking-[0.2em] mt-2">
+          قصتنا • 2026
+        </span>
+      </button>
+
+      <p class="font-amiri text-cream text-2xl sm:text-3xl mt-10 leading-relaxed">
+        اضغطي لفتح رسالتك يا شوش
+      </p>
+      <p class="text-gold/75 text-xs sm:text-sm mt-2">
+        ستبدأ موسيقى البيانو الهادئة بمجرد فتح الختم ✨
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main id="mainApp" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-28 opacity-0 transition-opacity duration-1000">
+
+    <!-- 2. HERO HEADER -->
+    <header class="reveal-section visible flex flex-col items-center text-center pt-4 pb-10">
+      <div class="relative w-full max-w-xl p-1.5 arch-frame border border-gold/45 bg-burgundy-deep/45 backdrop-blur-sm shadow-2xl">
+        <div class="arch-frame border border-gold/25 px-6 sm:px-10 pt-14 pb-10 relative overflow-hidden">
+
+          <div class="absolute inset-0 bg-gradient-to-b from-burgundy/40 via-transparent to-burgundy-deep/75 pointer-events-none"></div>
+
+          <!-- Top Crescent & Star Divider -->
+          <div class="relative z-10 flex items-center justify-center gap-3 mb-5 text-gold">
+            <span class="w-10 h-px bg-gold/50"></span>
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2a9.93 9.93 0 0 0-3.17.52 8 8 0 1 1 0 18.96A10 10 0 1 0 12 2z" opacity="0.9"/>
+              <path d="M17.5 6.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6.6-1.7z"/>
+            </svg>
+            <span class="w-10 h-px bg-gold/50"></span>
+          </div>
+
+          <p class="relative z-10 text-gold-light/90 text-xs sm:text-sm tracking-[0.2em] mb-4 font-light">
+            دعوة إلى قلبٍ واحد • قصة حب
+          </p>
+
+          <h1 id="heroTitle" class="relative z-10 font-amiri text-4xl sm:text-5xl md:text-6xl font-bold text-cream leading-snug">
+            أحمد <span class="text-gold font-normal text-3xl sm:text-4xl">(مودي)</span>
+            <span class="block text-gold my-1 font-ruqaa text-3xl sm:text-4xl">&amp;</span>
+            شيماء <span class="text-gold font-normal text-3xl sm:text-4xl">(شوش)</span>
+          </h1>
+
+          <div class="relative z-10 w-36 gold-line mx-auto my-6"></div>
+
+          <p id="heroSubtitle" class="relative z-10 font-amiri text-xl sm:text-2xl text-cream-vintage/95 italic">
+            بدأت قصتنا الجميلة في عام 2026
+          </p>
+
+          <div class="relative z-10 inline-flex items-center gap-2 mt-6 px-5 py-1.5 rounded-full border border-gold/40 bg-obsidian/45 text-gold-light text-xs tracking-widest">
+            <span>إلى الأبد</span>
+            <span>•</span>
+            <span id="heroYear">2026</span>
+          </div>
+
+          <!-- Live Story Counter -->
+          <div id="liveCounter" class="relative z-10 grid grid-cols-4 gap-2 sm:gap-3 mt-7 max-w-sm mx-auto">
+            <div class="rounded-xl border border-gold/30 bg-obsidian/50 py-2.5 px-1">
+              <div id="cntDays" class="font-amiri text-2xl sm:text-3xl text-gold-light font-bold">0</div>
+              <div class="text-[10px] sm:text-xs text-cream/75">يوم</div>
+            </div>
+            <div class="rounded-xl border border-gold/30 bg-obsidian/50 py-2.5 px-1">
+              <div id="cntHours" class="font-amiri text-2xl sm:text-3xl text-gold-light font-bold">0</div>
+              <div class="text-[10px] sm:text-xs text-cream/75">ساعة</div>
+            </div>
+            <div class="rounded-xl border border-gold/30 bg-obsidian/50 py-2.5 px-1">
+              <div id="cntMins" class="font-amiri text-2xl sm:text-3xl text-gold-light font-bold">0</div>
+              <div class="text-[10px] sm:text-xs text-cream/75">دقيقة</div>
+            </div>
+            <div class="rounded-xl border border-gold/30 bg-obsidian/50 py-2.5 px-1">
+              <div id="cntSecs" class="font-amiri text-2xl sm:text-3xl text-gold-light font-bold">0</div>
+              <div class="text-[10px] sm:text-xs text-cream/75">ثانية</div>
+            </div>
+          </div>
+          <p class="relative z-10 text-[11px] text-gold/75 mt-2">من لحظة ما بدأت حكايتنا سوا في 2026</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. MUSIC PLAYER & 5 INTERACTIVE SONG CARDS -->
+    <section class="reveal-section mb-12">
+      <div class="rounded-3xl border border-gold/40 bg-burgundy-deep/85 backdrop-blur-md p-5 sm:p-7 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+          <!-- Track Info + Play/Pause -->
+          <div class="flex items-center gap-4 min-w-0">
+            <button id="playPauseBtn" class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-light to-gold-dark text-obsidian flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition shrink-0" aria-label="تشغيل أو إيقاف">
+              <svg id="playIcon" class="w-5 h-5 mr-0.5 hidden" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg id="pauseIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <div id="eqVisualizer" class="flex items-end gap-1 h-5 eq-paused shrink-0">
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                </div>
+                <p id="currentTrackTitle" class="font-amiri text-lg sm:text-xl text-cream truncate">
+                  موسيقى البيانو الهادئة
+                </p>
+              </div>
+              <p id="currentTrackArtist" class="text-xs text-gold/80 truncate mt-0.5">
+                ألحان رومانسية هادئة (Web Audio API) — تعمل تلقائياً
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Return to Piano + Bulk Upload -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="pianoReturnBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-gold/40 bg-obsidian/50 hover:bg-obsidian text-gold-light text-xs transition">
+              <span>🎹</span>
+              <span>العودة للبيانو</span>
+            </button>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-gold/50 bg-burgundy/70 hover:bg-burgundy text-cream text-xs transition">
+              <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>تغيير / رفع ملفات الصوت</span>
+              <input id="audioFileInput" type="file" accept="audio/*,.mpeg,.mp3,.m4a,.wav,.ogg" multiple class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Audio Progress Bar -->
+        <div id="progressBarWrapper" class="mt-4 hidden items-center gap-3">
+          <span id="currentTimeLabel" class="text-[11px] text-gold-light tabular-nums w-10 text-left">0:00</span>
+          <input id="audioProgress" type="range" min="0" max="100" value="0" step="0.1" class="gold-slider flex-1" />
+          <span id="durationLabel" class="text-[11px] text-gold/80 tabular-nums w-10">0:00</span>
+        </div>
+
+        <!-- 5 Interactive Song Cards -->
+        <div class="pt-5 mt-5 border-t border-gold/20">
+          <p class="text-xs text-gold/85 mb-3">
+            اختاري أي رسالة لتشغيل أغنيتها تلقائياً من المجلد (أو اضغطي «تغيير» لو الملف بمسار مختلف):
+          </p>
+          <div id="playlistContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <audio id="localAudioPlayer" preload="metadata" class="hidden"></audio>
+        <input id="singleAudioInput" type="file" accept="audio/*,.mpeg,.mp3,.m4a,.wav,.ogg" class="hidden" />
+      </div>
+    </section>
+
+    <!-- 4. MAIN LOVE LETTER -->
+    <section class="reveal-section mb-14">
+      <div class="parchment-card rounded-3xl p-6 sm:p-10 md:p-12 text-burgundy-deep relative overflow-hidden">
+        <div class="absolute top-4 right-4 w-10 h-10 border-t-2 border-r-2 border-burgundy/40 rounded-tr-xl pointer-events-none"></div>
+        <div class="absolute top-4 left-4 w-10 h-10 border-t-2 border-l-2 border-burgundy/40 rounded-tl-xl pointer-events-none"></div>
+        <div class="absolute bottom-4 right-4 w-10 h-10 border-b-2 border-r-2 border-burgundy/40 rounded-br-xl pointer-events-none"></div>
+        <div class="absolute bottom-4 left-4 w-10 h-10 border-b-2 border-l-2 border-burgundy/40 rounded-bl-xl pointer-events-none"></div>
+
+        <div class="text-center mb-8">
+          <p class="text-xs tracking-[0.25em] text-burgundy/70 mb-2">من قلب مودي</p>
+          <h2 class="font-ruqaa text-3xl sm:text-4xl text-burgundy">
+            رسالتي ليكي يا شوش
+          </h2>
+          <div class="w-28 h-px bg-burgundy/30 mx-auto mt-3"></div>
+        </div>
+
+        <blockquote class="font-amiri text-xl sm:text-2xl text-burgundy text-center leading-relaxed italic mb-7 px-2">
+          « وَمَا كُنْتُ مِمَّنْ يَدْخُلُ العِشْقُ قَلْبَهُ<br class="hidden sm:inline" />
+          وَلَكِنَّ مَنْ يُبْصِرْ جُفُونَكِ يَعْشَقِ »
+        </blockquote>
+
+        <p id="mainLetterBody" class="font-tajawal text-base sm:text-lg text-obsidian/90 leading-loose text-center max-w-2xl mx-auto mb-8 font-normal">
+          يا شوش.. من يوم ما اتقابلنا في 2026 وكل تفصيلة في حياتي اتغيرت وبقى ليها طعم تاني. وجودك جنبي هو الأمان اللي كنت بدور عليه، ضحكتك هي أحلى حاجة بشوفها في يومي، ومهما الدنيا لفت، هيفضل "مودي" دايماً أسعد إنسان في الكون عشان إنتي في حياته.
+        </p>
+
+        <blockquote class="font-amiri text-xl sm:text-2xl text-burgundy text-center leading-relaxed italic pt-6 border-t border-burgundy/15">
+          « لَئِنْ كَانَ لِلْقَمَرِ نُورٌ يُضِيءُ الدُّجَى<br class="hidden sm:inline" />
+          فَأَنْتِ قَمَرُ رُوحِي وَضِيَاءُ أَيَّامِي »
+        </blockquote>
+
+        <p id="letterSignature" class="font-ruqaa text-2xl sm:text-3xl text-burgundy text-left mt-8 pl-2">
+          دايماً ليكي، مودي ♥
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE LOVE CARDS / ENVELOPES -->
+    <section class="reveal-section mb-16">
+      <div class="text-center mb-8">
+        <p class="text-gold/80 text-xs tracking-[0.2em] mb-1">اضغطي على أي رسالة لفتحها</p>
+        <h2 class="font-amiri text-3xl sm:text-4xl text-cream font-bold">
+          أظرف من القلب
+        </h2>
+        <div class="w-24 gold-line mx-auto mt-3"></div>
+      </div>
+
+      <div id="envelopesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 6. OUR MEMORIES GALLERY (AUTO-LINKED TO REAL WHATSAPP FILENAMES) -->
+    <section class="reveal-section mb-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-gold/80 text-xs tracking-[0.2em] mb-1">مربوطة تلقائياً بأسماء صورنا في المجلد</p>
+          <h2 class="font-amiri text-3xl sm:text-4xl text-cream font-bold">
+            معرض الذكريات 2026
+          </h2>
+        </div>
+
+        <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-l from-gold-light to-gold text-obsidian font-bold text-sm shadow-lg hover:scale-[1.03] active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <span>رفع / استبدال الصور يدوياً</span>
+          <input id="mediaUploadInput" type="file" accept="image/*,video/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <input id="singleImageInput" type="file" accept="image/*,video/*" class="hidden" />
+    </section>
+
+    <!-- 7. TIMELINE -->
+    <section class="reveal-section mb-16">
+      <div class="text-center mb-10">
+        <p class="text-gold/80 text-xs tracking-[0.2em] mb-1">خطوات حكايتنا</p>
+        <h2 class="font-amiri text-3xl sm:text-4xl text-cream font-bold">
+          قصتنا في 2026
+        </h2>
+        <div class="w-24 gold-line mx-auto mt-3"></div>
+      </div>
+
+      <div class="relative max-w-2xl mx-auto pr-8 sm:pr-0">
+        <div class="absolute right-3 sm:right-1/2 top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-gold/70 to-transparent sm:translate-x-1/2"></div>
+        <div id="timelineContainer" class="space-y-8"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER SIGNATURE -->
+    <footer class="reveal-section text-center pt-10 border-t border-gold/20">
+      <div class="font-ruqaa text-gold text-3xl sm:text-4xl mb-3">أ &amp; ش • 2026</div>
+      <p id="footerText" class="text-cream/85 text-sm sm:text-base font-light">
+        صُنع بكل حب من أحمد (مودي) إلى شيماء (شوش) • 2026
+      </p>
+      <p class="text-gold/55 text-xs mt-2">
+        ستبقى هذه الصفحة تذكاراً دافئاً لبداية حكايتنا
+      </p>
+    </footer>
+  </main>
+
+  <!-- MODAL FOR LOVE ENVELOPES -->
+  <div id="envelopeModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="parchment-card rounded-3xl max-w-md w-full p-7 sm:p-9 text-center relative shadow-2xl transform transition-all scale-95 opacity-0" id="envelopeModalBox">
+      <button id="closeEnvelopeModal" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-burgundy/10 hover:bg-burgundy/20 text-burgundy flex items-center justify-center transition">
+        ✕
+      </button>
+      <div class="w-12 h-12 rounded-full bg-burgundy text-gold-light flex items-center justify-center mx-auto mb-4 shadow-md font-amiri text-xl">
+        ♥
+      </div>
+      <h3 id="modalEnvelopeTitle" class="font-amiri text-3xl font-bold text-burgundy mb-4"></h3>
+      <p id="modalEnvelopeBody" class="font-tajawal text-obsidian/90 leading-loose text-base sm:text-lg"></p>
+      <div class="w-20 h-px bg-burgundy/25 mx-auto my-6"></div>
+      <p class="font-ruqaa text-burgundy/85 text-xl">من مودي ليكي يا شوش</p>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX FOR GALLERY PREVIEW -->
+  <div id="lightboxModal" class="fixed inset-0 z-[115] hidden items-center justify-center p-4 bg-black/92 backdrop-blur-md">
+    <button id="closeLightbox" class="absolute top-5 left-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-cream text-xl flex items-center justify-center transition">
+      ✕
+    </button>
+    <div class="max-w-3xl w-full flex flex-col items-center">
+      <div id="lightboxContent" class="w-full flex items-center justify-center max-h-[75vh]"></div>
+      <p id="lightboxCaption" class="font-amiri text-2xl text-cream mt-4 text-center"></p>
+    </div>
+  </div>
+
+  <!-- 8. FLOATING CUSTOMIZATION DRAWER BUTTON -->
+  <button id="openDrawerBtn" class="fixed bottom-5 left-5 z-[90] inline-flex items-center gap-2 px-4 py-3 rounded-full bg-burgundy-deep/95 border border-gold/60 text-gold-light shadow-2xl hover:bg-burgundy hover:scale-105 active:scale-95 transition backdrop-blur-md">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+    </svg>
+    <span class="text-xs sm:text-sm font-bold">تخصيص الكارت</span>
+  </button>
+
+  <!-- CUSTOMIZATION DRAWER PANEL -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-[105] bg-black/65 hidden backdrop-blur-sm"></div>
+  <aside id="customDrawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-obsidian border-l border-gold/35 z-[108] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+    <div class="p-5 border-b border-gold/25 flex items-center justify-between">
+      <h3 class="font-amiri text-2xl text-gold-light font-bold">تخصيص الكارت</h3>
+      <button id="closeDrawerBtn" class="w-9 h-9 rounded-full bg-burgundy/40 text-cream hover:bg-burgundy flex items-center justify-center">✕</button>
+    </div>
+
+    <div class="p-5 overflow-y-auto flex-1 space-y-4 text-sm">
+      <div>
+        <label class="block text-gold/90 mb-1.5">العبارة أسفل الأسماء</label>
+        <input id="editHeroSubtitle" type="text" value="بدأت قصتنا الجميلة في عام 2026"
+               class="w-full rounded-xl bg-burgundy-deep/60 border border-gold/35 px-3 py-2.5 text-cream focus:outline-none focus:border-gold" />
+      </div>
+
+      <div>
+        <label class="block text-gold/90 mb-1.5">تاريخ بداية القصة (للعدّاد الحي)</label>
+        <input id="editStartDate" type="date" value="2026-01-01"
+               class="w-full rounded-xl bg-burgundy-deep/60 border border-gold/35 px-3 py-2.5 text-cream focus:outline-none focus:border-gold" />
+      </div>
+
+      <div>
+        <label class="block text-gold/90 mb-1.5">السنة</label>
+        <input id="editHeroYear" type="text" value="2026"
+               class="w-full rounded-xl bg-burgundy-deep/60 border border-gold/35 px-3 py-2.5 text-cream focus:outline-none focus:border-gold" />
+      </div>
+
+      <div>
+        <label class="block text-gold/90 mb-1.5">نص الرسالة الرئيسية</label>
+        <textarea id="editMainLetter" rows="5"
+                  class="w-full rounded-xl bg-burgundy-deep/60 border border-gold/35 px-3 py-2.5 text-cream focus:outline-none focus:border-gold leading-relaxed">يا شوش.. من يوم ما اتقابلنا في 2026 وكل تفصيلة في حياتي اتغيرت وبقى ليها طعم تاني. وجودك جنبي هو الأمان اللي كنت بدور عليه، ضحكتك هي أحلى حاجة بشوفها في يومي، ومهما الدنيا لفت، هيفضل "مودي" دايماً أسعد إنسان في الكون عشان إنتي في حياته.</textarea>
+      </div>
+
+      <div>
+        <label class="block text-gold/90 mb-1.5">توقيع الرسالة</label>
+        <input id="editSignature" type="text" value="دايماً ليكي، مودي ♥"
+               class="w-full rounded-xl bg-burgundy-deep/60 border border-gold/35 px-3 py-2.5 text-cream focus:outline-none focus:border-gold" />
+      </div>
+
+      <div class="pt-3 border-t border-gold/20 space-y-2.5">
+        <p class="text-gold/90 font-bold">استبدال / رفع ملفات بديلة:</p>
+        <label class="cursor-pointer w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-gold/45 bg-burgundy/50 hover:bg-burgundy text-cream transition">
+          <span>📸 رفع صور / فيديوهات</span>
+          <input id="drawerMediaUpload" type="file" accept="image/*,video/*" multiple class="hidden" />
+        </label>
+        <label class="cursor-pointer w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-gold/45 bg-burgundy/50 hover:bg-burgundy text-cream transition">
+          <span>🎵 رفع ملفات صوت / أغاني</span>
+          <input id="drawerAudioUpload" type="file" accept="audio/*,.mpeg,.mp3,.m4a,.wav,.ogg" multiple class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-gold/25">
+      <button id="saveDrawerBtn" class="w-full py-3 rounded-xl bg-gradient-to-l from-gold-light to-gold text-obsidian font-bold shadow-lg hover:opacity-95 transition">
+        حفظ وتطبيق التعديلات
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. TOAST HELPER
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // =========================================================================
+    // 2. FLOATING GOLD DUST PARTICLES
+    // =========================================================================
+    const dustCanvas = document.getElementById('dustCanvas');
+    const dustCtx = dustCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeDustCanvas() {
+      dustCanvas.width = window.innerWidth;
+      dustCanvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(55, Math.floor(window.innerWidth / 22));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * dustCanvas.width,
+          y: Math.random() * dustCanvas.height,
+          r: Math.random() * 1.8 + 0.5,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -Math.random() * 0.28 - 0.08,
+          alpha: Math.random() * 0.55 + 0.15,
+        });
+      }
+    }
+
+    function animateDust() {
+      dustCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -5) {
+          p.y = dustCanvas.height + 5;
+          p.x = Math.random() * dustCanvas.width;
+        }
+        if (p.x < -5) p.x = dustCanvas.width + 5;
+        if (p.x > dustCanvas.width + 5) p.x = -5;
+
+        dustCtx.beginPath();
+        dustCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        dustCtx.fillStyle = `rgba(223, 193, 132, ${p.alpha})`;
+        dustCtx.fill();
+      });
+      requestAnimationFrame(animateDust);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeDustCanvas();
+      initParticles();
+    });
+
+    // =========================================================================
+    // 3. SYNTHESIZED ROMANTIC PIANO (WEB AUDIO API)
+    // =========================================================================
+    let audioCtx = null;
+    let pianoTimer = null;
+    let isPianoPlaying = false;
+    let noteIndex = 0;
+
+    const melodyNotes = [
+      220.0, 261.63, 329.63, 392.0, 329.63, 261.63,
+      174.61, 220.0, 261.63, 349.23, 261.63, 220.0,
+      261.63, 329.63, 392.0, 523.25, 392.0, 329.63,
+      196.0, 246.94, 293.66, 392.0, 293.66, 246.94
+    ];
+
+    function playSoftPianoNote(freq) {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const oscOver = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      oscOver.type = 'triangle';
+      oscOver.frequency.setValueAtTime(freq * 2, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(950, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.085, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.1);
+
+      osc.connect(filter);
+      oscOver.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      oscOver.start(now);
+      osc.stop(now + 2.2);
+      oscOver.stop(now + 2.2);
+    }
+
+    function startPiano() {
+      stopLocalAudio();
+      currentTrackId = 'piano';
+      currentTrackTitle.textContent = 'موسيقى البيانو الهادئة';
+      currentTrackArtist.textContent = 'ألحان رومانسية هادئة (Web Audio API)';
+      progressBarWrapper.classList.add('hidden');
+      progressBarWrapper.classList.remove('flex');
+
+      if (!isPianoPlaying) {
+        isPianoPlaying = true;
+        playSoftPianoNote(melodyNotes[noteIndex % melodyNotes.length]);
+        noteIndex++;
+        pianoTimer = setInterval(() => {
+          playSoftPianoNote(melodyNotes[noteIndex % melodyNotes.length]);
+          noteIndex++;
+        }, 650);
+      }
+      updatePlayerUI(true);
+    }
+
+    function stopPiano() {
+      isPianoPlaying = false;
+      clearInterval(pianoTimer);
+      pianoTimer = null;
+    }
+
+    // =========================================================================
+    // 4. 5 AUTO-LINKED SONG CARDS + PROGRESS BAR + FALLBACK
+    // =========================================================================
+    const localAudioPlayer = document.getElementById('localAudioPlayer');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const eqVisualizer = document.getElementById('eqVisualizer');
+    const currentTrackTitle = document.getElementById('currentTrackTitle');
+    const currentTrackArtist = document.getElementById('currentTrackArtist');
+    const playlistContainer = document.getElementById('playlistContainer');
+    const progressBarWrapper = document.getElementById('progressBarWrapper');
+    const audioProgress = document.getElementById('audioProgress');
+    const currentTimeLabel = document.getElementById('currentTimeLabel');
+    const durationLabel = document.getElementById('durationLabel');
+    const singleAudioInput = document.getElementById('singleAudioInput');
+
+    const tracks = [
+      {
+        id: 'song1',
+        message: '«لحنٌ يجمعنا - كل نغمة هنا تذكّرني بابتسامتك وهدوء وجودك في حياتي»',
+        fileName: 'WhatsApp Audio 2026-12-18 at 6.06.50 PM.mpeg',
+        url: 'WhatsApp Audio 2026-12-18 at 6.06.50 PM.mpeg',
+        isLocalUpload: false,
+      },
+      {
+        id: 'song2',
+        message: '«ضحكتك بتنسيني تعب اليوم كله»',
+        fileName: 'WhatsApp Audio 2026-12-18 at 6.07.02 PM.mpeg',
+        url: 'WhatsApp Audio 2026-12-18 at 6.07.02 PM.mpeg',
+        isLocalUpload: false,
+      },
+      {
+        id: 'song3',
+        message: '«أحلى صدفة جمعتني بيكي في 2026»',
+        fileName: 'WhatsApp Audio 2026-12-18 at 6.07.18 PM.mpeg',
+        url: 'WhatsApp Audio 2026-12-18 at 6.07.18 PM.mpeg',
+        isLocalUpload: false,
+      },
+      {
+        id: 'song4',
+        message: '«وجودك جنبي هو الأمان كله»',
+        fileName: 'WhatsApp Audio 2026-12-18 at 6.07.29 PM.mpeg',
+        url: 'WhatsApp Audio 2026-12-18 at 6.07.29 PM.mpeg',
+        isLocalUpload: false,
+      },
+      {
+        id: 'song5',
+        message: '«وعدي ليكي.. دايماً مع بعض»',
+        fileName: 'WhatsApp Audio 2026-12-18 at 6.07.48 PM.mpeg',
+        url: 'WhatsApp Audio 2026-12-18 at 6.07.48 PM.mpeg',
+        isLocalUpload: false,
+      },
+    ];
+
+    let currentTrackId = 'piano';
+    let pendingTrackIdForUpload = null;
+    let isPlaying = false;
+
+    function stopLocalAudio() {
+      localAudioPlayer.pause();
+    }
+
+    function updatePlayerUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        eqVisualizer.classList.remove('eq-paused');
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        eqVisualizer.classList.add('eq-paused');
+      }
+      renderPlaylist();
+    }
+
+    function selectTrack(trackId) {
+      const track = tracks.find((t) => t.id === trackId);
+      if (!track) return;
+
+      stopPiano();
+      currentTrackId = track.id;
+      currentTrackTitle.textContent = track.message;
+      currentTrackArtist.textContent = track.isLocalUpload ? `ملف مرفوع: ${track.fileName}` : `الملف: ${track.fileName}`;
+
+      progressBarWrapper.classList.remove('hidden');
+      progressBarWrapper.classList.add('flex');
+      audioProgress.value = 0;
+      currentTimeLabel.textContent = '0:00';
+      durationLabel.textContent = '0:00';
+
+      localAudioPlayer.src = track.url;
+      localAudioPlayer.load();
+      localAudioPlayer.play().then(() => {
+        updatePlayerUI(true);
+      }).catch(() => {
+        updatePlayerUI(false);
+        pendingTrackIdForUpload = track.id;
+        showToast('لم يتم العثور على ملف الصوت في نفس المجلد — اضغطي "تغيير" لاختياره يدوياً');
+      });
+    }
+
+    localAudioPlayer.addEventListener('loadedmetadata', () => {
+      durationLabel.textContent = formatTime(localAudioPlayer.duration);
+    });
+
+    localAudioPlayer.addEventListener('timeupdate', () => {
+      if (localAudioPlayer.duration) {
+        audioProgress.value = (localAudioPlayer.currentTime / localAudioPlayer.duration) * 100;
+        currentTimeLabel.textContent = formatTime(localAudioPlayer.currentTime);
+      }
+    });
+
+    localAudioPlayer.addEventListener('ended', () => {
+      updatePlayerUI(false);
+    });
+
+    audioProgress.addEventListener('input', () => {
+      if (localAudioPlayer.duration) {
+        localAudioPlayer.currentTime = (audioProgress.value / 100) * localAudioPlayer.duration;
+      }
+    });
+
+    function renderPlaylist() {
+      playlistContainer.innerHTML = '';
+      tracks.forEach((track, idx) => {
+        const active = track.id === currentTrackId;
+        const card = document.createElement('div');
+        card.className = `rounded-2xl p-3.5 border transition flex flex-col justify-between gap-2.5 cursor-pointer ${
+          active
+            ? 'bg-gradient-to-br from-gold/25 to-burgundy border-gold shadow-lg'
+            : 'bg-obsidian/45 border-gold/25 hover:border-gold/70'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-[11px] text-gold-light/85 font-bold">أغنية ${idx + 1}</span>
+            <button type="button" class="change-audio-btn text-[10px] px-2.5 py-0.5 rounded-full border border-gold/40 bg-obsidian/60 hover:bg-gold hover:text-obsidian text-gold-light transition shrink-0">
+              تغيير الملف
+            </button>
+          </div>
+          <p class="font-amiri text-lg text-cream font-bold leading-snug">${track.message}</p>
+          <p class="text-[10px] text-cream/55 truncate" dir="ltr">${track.fileName}</p>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.classList.contains('change-audio-btn')) {
+            e.stopPropagation();
+            pendingTrackIdForUpload = track.id;
+            singleAudioInput.click();
+            return;
+          }
+          selectTrack(track.id);
+        });
+
+        playlistContainer.appendChild(card);
+      });
+    }
+
+    singleAudioInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !pendingTrackIdForUpload) return;
+      const track = tracks.find((t) => t.id === pendingTrackIdForUpload);
+      if (track) {
+        track.url = URL.createObjectURL(file);
+        track.fileName = file.name;
+        track.isLocalUpload = true;
+        selectTrack(track.id);
+        showToast(`تم ربط وتشغيل "${file.name}" بنجاح 🎵`);
+      }
+      e.target.value = '';
+    });
+
+    function handleBulkAudioFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const files = Array.from(fileList);
+      files.forEach((file, i) => {
+        if (i < tracks.length) {
+          tracks[i].url = URL.createObjectURL(file);
+          tracks[i].fileName = file.name;
+          tracks[i].isLocalUpload = true;
+        }
+      });
+      renderPlaylist();
+      selectTrack(tracks[0].id);
+      showToast(`تم تحديث ${Math.min(files.length, tracks.length)} من الأغاني بنجاح 🎵`);
+    }
+
+    document.getElementById('audioFileInput').addEventListener('change', (e) => handleBulkAudioFiles(e.target.files));
+    document.getElementById('drawerAudioUpload').addEventListener('change', (e) => handleBulkAudioFiles(e.target.files));
+    document.getElementById('pianoReturnBtn').addEventListener('click', startPiano);
+
+    playPauseBtn.addEventListener('click', () => {
+      if (currentTrackId === 'piano') {
+        if (isPlaying) {
+          stopPiano();
+          updatePlayerUI(false);
+        } else {
+          startPiano();
+        }
+      } else {
+        if (isPlaying) {
+          localAudioPlayer.pause();
+          updatePlayerUI(false);
+        } else {
+          localAudioPlayer.play().then(() => updatePlayerUI(true)).catch(() => {
+            showToast('اضغطي "تغيير الملف" على الأغنية لاختيارها من جهازك');
+          });
+        }
+      }
+    });
+
+    // =========================================================================
+    // 5. 4 INTERACTIVE LOVE CARDS / ENVELOPES
+    // =========================================================================
+    const envelopesData = [
+      {
+        title: 'ليه بحبك؟',
+        subtitle: 'اضغطي لفتح الرسالة الأولى',
+        body: 'لأنك مش بس حبيبتي، إنتي صاحبتي وبيتي والضحكة اللي بتهون عليا أي تعب.. بحب روحك، طيبتك، والطريقة اللي بتنوري بيها أي مكان.',
+      },
+      {
+        title: 'أكتر حاجة بتعجبني فيكي',
+        subtitle: 'اضغطي لفتح الرسالة الثانية',
+        body: 'عيونك وضحكتك الصافية، عفويتك وإحساسك الرقيق، والونس اللي بحس بيه وإيدك في إيدي وإحنا بنتمشى على النيل.',
+      },
+      {
+        title: 'وعدي ليكي',
+        subtitle: 'اضغطي لفتح الرسالة الثالثة',
+        body: 'بوعدك يا شوش إني أكون دايماً سندك وأمانك، أحافظ عليكي وأسعدك، وتفضل إيدي في إيدك طول العمر مش بس في 2026.',
+      },
+      {
+        title: 'لما بسمعك بتضحكي',
+        subtitle: 'اضغطي لفتح الرسالة الرابعة',
+        body: 'كل هموم الدنيا بتختفي في ثانية.. ضحكتك هي أحلى موسيقى ممكن أسمعها، وهي السبب إني بحب كل يوم جديد وإنتي فيه.',
+      },
+    ];
+
+    const envelopesGrid = document.getElementById('envelopesGrid');
+    const envelopeModal = document.getElementById('envelopeModal');
+    const envelopeModalBox = document.getElementById('envelopeModalBox');
+
+    envelopesData.forEach((env, index) => {
+      const card = document.createElement('button');
+      card.className = 'love-envelope rounded-2xl p-6 text-right flex items-center justify-between gap-4 cursor-pointer w-full';
+      card.innerHTML = `
+        <div>
+          <span class="text-gold/75 text-xs tracking-widest block mb-1">رسالة ${index + 1}</span>
+          <h3 class="font-amiri text-2xl sm:text-3xl text-cream font-bold">${env.title}</h3>
+          <p class="text-cream/65 text-xs mt-1.5">${env.subtitle}</p>
+        </div>
+        <div class="w-12 h-12 rounded-full border border-gold/50 bg-obsidian/40 text-gold flex items-center justify-center shrink-0 text-xl">
+          ✉
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        document.getElementById('modalEnvelopeTitle').textContent = env.title;
+        document.getElementById('modalEnvelopeBody').textContent = env.body;
+        envelopeModal.classList.remove('hidden');
+        envelopeModal.classList.add('flex');
+        requestAnimationFrame(() => {
+          envelopeModalBox.classList.remove('scale-95', 'opacity-0');
+          envelopeModalBox.classList.add('scale-100', 'opacity-100');
+        });
+      });
+      envelopesGrid.appendChild(card);
+    });
+
+    function closeEnvelopeModal() {
+      envelopeModalBox.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        envelopeModal.classList.add('hidden');
+        envelopeModal.classList.remove('flex');
+      }, 220);
+    }
+
+    document.getElementById('closeEnvelopeModal').addEventListener('click', closeEnvelopeModal);
+    envelopeModal.addEventListener('click', (e) => {
+      if (e.target === envelopeModal) closeEnvelopeModal();
+    });
+
+    // =========================================================================
+    // 6. GALLERY (AUTO-LINKED TO THE 10 EXACT IMAGE FILENAMES + FALLBACK)
+    // =========================================================================
+    const galleryItems = [
+      { caption: 'أول ما شفتك.. الدنيا كلها وقفت، وبدأ عمري معاكي.', tag: 'بدايتنا', src: 'WhatsApp Image 2026-12-18 at 5.26.26 PM (3).jpeg', mediaType: 'image', failed: false },
+      { caption: 'بقيت بستنى كل لحظة تجمعنا عشان أقولك إنتي قد إيه فارقة.', tag: 'مودي', src: 'WhatsApp Image 2026-12-18 at 5.26.26 PM (1).jpeg', mediaType: 'image', failed: false },
+      { caption: 'الليل والنيل شاهدين.. إنك أحلى صدفة وأغلى هدية في 2026.', tag: 'ذكرياتنا', src: 'WhatsApp Image 2026-12-18 at 5.35.10 PM (1).jpeg', mediaType: 'image', failed: false },
+      { caption: 'في ضحكتك بلاقي أماني، وفي عينيكي بسكن وبطمّن.', tag: 'لحظة دافية', src: 'WhatsApp Image 2026-12-18 at 5.35.11 PM (4).jpeg', mediaType: 'image', failed: false },
+      { caption: 'إيدك في إيدي.. كإني ملكت الدنيا وما فيها.', tag: 'وعد', src: 'WhatsApp Image 2026-12-18 at 5.35.02 PM (1).jpeg', mediaType: 'image', failed: false },
+      { caption: 'ومهما طال الطريق، عمري ما هسيب إيدك أبداً.', tag: 'أمان', src: 'WhatsApp Image 2026-12-18 at 5.35.12 PM (2).jpeg', mediaType: 'image', failed: false },
+      { caption: 'حتى وإنتي نايمة وهادية.. قلبك بيبعتلي طمأنينة ملهاش وصف.', tag: 'هدوء وأمان', src: 'WhatsApp Image 2026-12-18 at 5.26.26 PM.jpeg', mediaType: 'image', failed: false },
+      { caption: 'كل تفصيلة بسيطة معاكي.. بتتحول لذكرى تفضل في قلبي العمر كله.', tag: 'روتيننا الحلو', src: 'WhatsApp Image 2026-12-18 at 5.35.21 PM (3).jpeg', mediaType: 'image', failed: false },
+      { caption: 'إنتي القمر اللي منور أيامي.. وزهرة عمري اللي مبتدبلش.', tag: 'أجمل إطلالة', src: 'WhatsApp Image 2026-12-18 at 5.35.20 PM (1).jpeg', mediaType: 'image', failed: false },
+      { caption: 'وكل سنة جديدة وأنا وإنتي سوا.. يا أجمل أقداري يا شوش.', tag: 'شتاء 2026', src: 'WhatsApp Image 2026-12-18 at 5.35.23 PM.jpeg', mediaType: 'image', failed: false },
+    ];
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxContent = document.getElementById('lightboxContent');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const singleImageInput = document.getElementById('singleImageInput');
+    let pendingGalleryIndex = null;
+
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+      galleryItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        const rotateClass = idx % 2 === 0 ? 'sm:-rotate-1' : 'sm:rotate-1';
+        card.className = `polaroid rounded-2xl cursor-pointer ${rotateClass} flex flex-col`;
+
+        const mediaWrapper = document.createElement('div');
+        mediaWrapper.className = 'w-full h-56 rounded-xl overflow-hidden bg-burgundy-deep relative flex items-center justify-center';
+
+        if (item.mediaType === 'video' && item.src) {
+          const vid = document.createElement('video');
+          vid.src = item.src;
+          vid.className = 'w-full h-full object-cover';
+          vid.muted = true;
+          vid.loop = true;
+          vid.playsInline = true;
+          mediaWrapper.appendChild(vid);
+        } else if (!item.failed && item.src) {
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.caption;
+          img.className = 'w-full h-full object-cover';
+          img.onerror = () => {
+            item.failed = true;
+            renderGallery();
+          };
+          mediaWrapper.appendChild(img);
+        } else {
+          mediaWrapper.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center relative"
+                 style="background: radial-gradient(circle at top, #6a1925 0%, #3a0911 65%, #1c0408 100%);">
+              <div class="absolute inset-2 border border-gold/30 rounded-lg pointer-events-none"></div>
+              <svg class="w-9 h-9 text-gold/80 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span class="font-amiri text-cream text-lg">${item.caption}</span>
+              <span class="text-gold-light/70 text-[10px] mt-1">ضعي الملف في نفس المجلد أو اضغطي للرفع</span>
+            </div>
+          `;
+        }
+
+        // Small replace button inside image frame
+        const replaceBtn = document.createElement('button');
+        replaceBtn.type = 'button';
+        replaceBtn.className = 'absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-obsidian/75 hover:bg-gold hover:text-obsidian text-gold-light text-[10px] border border-gold/40 backdrop-blur-sm transition z-10';
+        replaceBtn.textContent = item.failed ? 'رفع الصورة' : 'تغيير';
+        replaceBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pendingGalleryIndex = idx;
+          singleImageInput.click();
+        });
+        mediaWrapper.appendChild(replaceBtn);
+
+        const captionDiv = document.createElement('div');
+        captionDiv.className = 'pt-3.5 text-center';
+        captionDiv.innerHTML = `
+          <p class="font-amiri text-xl text-burgundy font-bold">${item.caption}</p>
+          <p class="text-[11px] text-burgundy/65 mt-0.5">${item.tag} • 2026</p>
+        `;
+
+        card.appendChild(mediaWrapper);
+        card.appendChild(captionDiv);
+
+        card.addEventListener('click', () => {
+          if (item.failed || !item.src) {
+            pendingGalleryIndex = idx;
+            singleImageInput.click();
+            return;
+          }
+          lightboxCaption.textContent = item.caption;
+          if (item.mediaType === 'video') {
+            lightboxContent.innerHTML = `<video src="${item.src}" controls autoplay class="max-h-[75vh] max-w-full rounded-2xl shadow-2xl border border-gold/40"></video>`;
+          } else {
+            lightboxContent.innerHTML = `<img src="${item.src}" alt="${item.caption}" class="max-h-[75vh] max-w-full rounded-2xl shadow-2xl border border-gold/40 object-contain" />`;
+          }
+          lightboxModal.classList.remove('hidden');
+          lightboxModal.classList.add('flex');
+        });
+
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    singleImageInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || pendingGalleryIndex === null) return;
+      const item = galleryItems[pendingGalleryIndex];
+      item.src = URL.createObjectURL(file);
+      item.mediaType = file.type.startsWith('video') ? 'video' : 'image';
+      item.failed = false;
+      renderGallery();
+      showToast(`تم تحديث "${item.caption}" بنجاح ✨`);
+      e.target.value = '';
+    });
+
+    function handleBulkMediaUpload(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      Array.from(fileList).forEach((file) => {
+        const url = URL.createObjectURL(file);
+        const type = file.type.startsWith('video') ? 'video' : 'image';
+        const target = galleryItems.find((it) => it.failed);
+        if (target) {
+          target.src = url;
+          target.mediaType = type;
+          target.failed = false;
+        } else {
+          galleryItems.push({
+            caption: `ذكرى حلوة #${galleryItems.length + 1}`,
+            tag: type === 'video' ? 'فيديو' : 'صورة',
+            src: url,
+            mediaType: type,
+            failed: false,
+          });
+        }
+      });
+      renderGallery();
+      showToast(`تمت إضافة ${fileList.length} من الصور/الفيديوهات بنجاح ✨`);
+    }
+
+    document.getElementById('mediaUploadInput').addEventListener('change', (e) => handleBulkMediaUpload(e.target.files));
+    document.getElementById('drawerMediaUpload').addEventListener('change', (e) => handleBulkMediaUpload(e.target.files));
+
+    document.getElementById('closeLightbox').addEventListener('click', () => {
+      lightboxContent.innerHTML = '';
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    });
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        lightboxContent.innerHTML = '';
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+    });
+
+    // =========================================================================
+    // 7. TIMELINE
+    // =========================================================================
+    const timelineEvents = [
+      { title: 'البداية الحلوة (2026)', desc: 'أول كلام ولقاء غير كل حاجة، وخلّى للأيام معنى أجمل.' },
+      { title: 'أول خروجة وضحك على النيل', desc: 'لما حسيت إن الوقت بيجري بسرعة معاكي، ومش عايز اللحظة تخلص.' },
+      { title: 'إيدك في إيدي', desc: 'الوعد إننا نكمل الطريق سوا، نشارك الضحكة والونس دايماً.' },
+      { title: 'كل لحظة جاية', desc: 'ده بس بداية حكايتنا يا شوش.. لسه أجمل الأيام جاية مع بعض.' },
+    ];
+
+    const timelineContainer = document.getElementById('timelineContainer');
+    timelineEvents.forEach((ev, idx) => {
+      const isEven = idx % 2 === 0;
+      const row = document.createElement('div');
+      row.className = 'relative flex items-start sm:items-center';
+      row.innerHTML = `
+        <div class="absolute right-[-25px] sm:right-1/2 sm:translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold border-2 border-obsidian shadow-[0_0_12px_rgba(197,160,89,0.8)] mt-1.5 sm:mt-0"></div>
+        <div class="w-full sm:w-[46%] ${isEven ? 'sm:mr-auto sm:text-right' : 'sm:ml-auto sm:text-right'} rounded-2xl border border-gold/30 bg-burgundy-deep/65 p-5 backdrop-blur-sm">
+          <h3 class="font-amiri text-2xl text-gold-light font-bold mb-1.5">${ev.title}</h3>
+          <p class="text-cream/85 text-sm leading-relaxed">${ev.desc}</p>
+        </div>
+      `;
+      timelineContainer.appendChild(row);
+    });
+
+    // =========================================================================
+    // 8. WAX SEAL OPENING & LIVE COUNTER
+    // =========================================================================
+    const waxOverlay = document.getElementById('waxOverlay');
+    const openSealBtn = document.getElementById('openSealBtn');
+    const mainApp = document.getElementById('mainApp');
+    let storyStartDate = new Date('2026-01-01T00:00:00');
+
+    openSealBtn.addEventListener('click', () => {
+      waxOverlay.style.opacity = '0';
+      waxOverlay.style.transform = 'scale(1.06)';
+      waxOverlay.style.pointerEvents = 'none';
+      mainApp.classList.remove('opacity-0');
+      startPiano();
+      setTimeout(() => {
+        waxOverlay.style.display = 'none';
+      }, 950);
+    });
+
+    function updateLiveCounter() {
+      const now = new Date();
+      let diff = Math.max(0, Math.floor((now - storyStartDate) / 1000));
+      const days = Math.floor(diff / 86400);
+      diff %= 86400;
+      const hours = Math.floor(diff / 3600);
+      diff %= 3600;
+      const mins = Math.floor(diff / 60);
+      const secs = diff % 60;
+
+      document.getElementById('cntDays').textContent = days;
+      document.getElementById('cntHours').textContent = hours;
+      document.getElementById('cntMins').textContent = mins;
+      document.getElementById('cntSecs').textContent = secs;
+    }
+
+    // =========================================================================
+    // 9. CUSTOMIZATION DRAWER
+    // =========================================================================
+    const openDrawerBtn = document.getElementById('openDrawerBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const customDrawer = document.getElementById('customDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function openDrawer() {
+      drawerBackdrop.classList.remove('hidden');
+      customDrawer.classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.add('hidden');
+      customDrawer.classList.add('translate-x-full');
+    }
+
+    openDrawerBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    document.getElementById('saveDrawerBtn').addEventListener('click', () => {
+      const sub = document.getElementById('editHeroSubtitle').value.trim();
+      const yr = document.getElementById('editHeroYear').value.trim();
+      const letter = document.getElementById('editMainLetter').value.trim();
+      const sig = document.getElementById('editSignature').value.trim();
+      const dt = document.getElementById('editStartDate').value;
+
+      if (sub) document.getElementById('heroSubtitle').textContent = sub;
+      if (yr) document.getElementById('heroYear').textContent = yr;
+      if (letter) document.getElementById('mainLetterBody').textContent = letter;
+      if (sig) document.getElementById('letterSignature').textContent = sig;
+      if (dt) {
+        storyStartDate = new Date(`${dt}T00:00:00`);
+        updateLiveCounter();
+      }
+
+      closeDrawer();
+      showToast('تم حفظ وتطبيق تعديلاتك على الكارت بنجاح ♥');
+    });
+
+    // =========================================================================
+    // 10. SCROLL REVEAL & INIT
+    // =========================================================================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal-section').forEach((sec) => observer.observe(sec));
+
+    window.onload = function () {
+      resizeDustCanvas();
+      initParticles();
+      animateDust();
+      renderPlaylist();
+      renderGallery();
+      updateLiveCounter();
+      setInterval(updateLiveCounter, 1000);
+    };
+  </script>
+</body>
+</html>
